@@ -1,67 +1,99 @@
-public class Main {
-    public static void main(String[] args) {
+import java.util.Scanner;
 
+        public class Main {
+            public static void main(String[] args) {
 
-        ArvorePersonagens arvore = new ArvorePersonagens();
-        arvore.inserir(new Personagem(50, "Jonata", 60, "Paladino"));
-        arvore.inserir(new Personagem(30, "Rafael", 55, "Maga"));
-        arvore.inserir(new Personagem(70, "JoaoH", 58, "Guerreiro"));
-        arvore.inserir(new Personagem(40, "Sami", 59, "Caçador"));
+                Scanner sc = new Scanner(System.in);
+                ArvorePersonagens arvore = new ArvorePersonagens();
 
-        System.out.println("Percursos:");
-        arvore.percursos();
+                int opcao;
 
-        System.out.println("Busca por ID 40:");
-        System.out.println(arvore.buscar(40));
+                do {
+                    System.out.println("\n===== MENU RPG =====");
+                    System.out.println("1 - Cadastrar");
+                    System.out.println("2 - Buscar");
+                    System.out.println("3 - Listar");
+                    System.out.println("4 - Excluir");
+                    System.out.println("5 - Buscar por nível");
+                    System.out.println("6 - Percursos");
+                    System.out.println("0 - Sair");
+                    System.out.print("Escolha: ");
 
-        System.out.println("Busca por Nível 55:");
-        arvore.buscarPorNivel(55);
+                    opcao = sc.nextInt();
+                    sc.nextLine();
 
-        System.out.println("Excluindo ID 30:");
-        arvore.excluir(30);
-        arvore.percursos();
+                    switch (opcao) {
 
+                        case 1:
+                            System.out.print("ID: ");
+                            int id = sc.nextInt();
+                            sc.nextLine();
 
+                            System.out.print("Nome: ");
+                            String nome = sc.nextLine();
 
+                            System.out.print("Nivel: ");
+                            int nivel = sc.nextInt();
+                            sc.nextLine();
 
-        FilaMatchmaking fila = new FilaMatchmaking();
-        fila.adicionar(arvore.buscar(50));
-        fila.adicionar(arvore.buscar(70));
-        fila.adicionar(arvore.buscar(40));
+                            System.out.print("Classe: ");
+                            String classe = sc.nextLine();
 
-        System.out.println("Listando fila:");
-        fila.listar();
+                            Personagem p = new Personagem(id, nome, nivel, classe);
+                            arvore.inserir(p);
 
-        System.out.println("Buscando ID 70 na fila:");
-        System.out.println(fila.buscar(70));
+                            System.out.println("Personagem cadastrado!");
+                            break;
 
-        System.out.println("Excluindo ID 40 da fila:");
-        fila.excluir(40);
-        fila.listar();
+                        case 2:
+                            System.out.print("Digite o ID: ");
+                            id = sc.nextInt();
 
-        System.out.println("Iniciando partida:");
-        fila.iniciarPartida();
+                            Personagem encontrado = arvore.buscar(id);
 
+                            if (encontrado != null) {
+                                System.out.println(encontrado);
+                            } else {
+                                System.out.println("Personagem não encontrado.");
+                            }
+                            break;
 
+                        case 3:
+                            arvore.listarPersonagens();
+                            break;
 
-        Personagem heroi = arvore.buscar(50);
-        System.out.println("testando inventário do herói: " + heroi.nome);
+                        case 4:
+                            System.out.print("Digite o ID para excluir: ");
+                            id = sc.nextInt();
 
-        heroi.inventario.adicionar(new Item("Poção de Vida", "Consumível"));
-        heroi.inventario.adicionar(new Item("Espada Longa", "Arma"));
-        heroi.inventario.adicionar(new Item("Escudo de Ferro", "Armadura"));
+                            if (arvore.buscar(id) != null) {
+                                arvore.excluir(id);
+                            } else {
+                                System.out.println("Personagem não encontrado.");
+                            }
+                            break;
 
-        System.out.println("Listando inventário");
-        heroi.inventario.listar();
+                        case 5:
+                            System.out.print("Digite o nivel: ");
+                            nivel = sc.nextInt();
 
-        System.out.println("Buscando item 'Poção de Vida':");
-        heroi.inventario.buscar("Poção de Vida");
+                            arvore.buscarPorNivel(nivel);
+                            break;
 
-        System.out.println("Removendo item do topo :");
-        heroi.inventario.remover();
+                        case 6:
+                            arvore.percursos();
+                            break;
 
-        System.out.println("Inventário após remoção:");
-        heroi.inventario.listar();
+                        case 0:
+                            System.out.println("Saindo...");
+                            break;
 
-    }
-}
+                        default:
+                            System.out.println("Opcao invalida!");
+                    }
+
+                } while (opcao != 0);
+
+                sc.close();
+            }
+        }

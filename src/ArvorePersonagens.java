@@ -36,6 +36,27 @@ public class ArvorePersonagens {
     }
 
 
+    public void listarPersonagens() {
+        if (raiz == null) {
+            System.out.println("Nenhum personagem cadastrado.");
+            return;
+        }
+
+        listarRecursivo(raiz);
+    }
+
+    private void listarRecursivo(NoArvore atual) {
+        if (atual != null) {
+            listarRecursivo(atual.esquerda);
+
+            System.out.println(atual.personagem);
+
+            listarRecursivo(atual.direita);
+        }
+    }
+
+
+
     public void buscarPorNivel(int nivel)
     {
         System.out.println("Buscando personagens com nivel " + nivel);
